@@ -1,0 +1,468 @@
+Subject: [PATCH] docs: k8s 설치 방법 추가.
+docs: 빠진 스웨거 문서 추가.
+---
+Index: src/main/java/com/grepp/backend5/member/presentation/dto/req/Login.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/member/presentation/dto/req/Login.java b/src/main/java/com/grepp/backend5/member/presentation/dto/req/Login.java
+--- a/src/main/java/com/grepp/backend5/member/presentation/dto/req/Login.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/member/presentation/dto/req/Login.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -1,4 +1,12 @@
+ package com.grepp.backend5.member.presentation.dto.req;
+ 
+-public record Login(String email, String password) {
++import io.swagger.v3.oas.annotations.media.Schema;
++
++@Schema(description = "로그인 요청")
++public record Login(
++        @Schema(description = "로그인 이메일")
++        String email,
++        @Schema(description = "로그인 비밀번호")
++        String password
++) {
+ }
+Index: src/main/java/com/grepp/backend5/member/presentation/dto/req/MemberReq.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/member/presentation/dto/req/MemberReq.java b/src/main/java/com/grepp/backend5/member/presentation/dto/req/MemberReq.java
+--- a/src/main/java/com/grepp/backend5/member/presentation/dto/req/MemberReq.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/member/presentation/dto/req/MemberReq.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -1,5 +1,20 @@
+ package com.grepp.backend5.member.presentation.dto.req;
+ 
+-public record MemberReq(String email, String name, String password,
+-                        String phone, String address, String status) {
++import io.swagger.v3.oas.annotations.media.Schema;
++
++@Schema(description = "회원 생성/수정 요청")
++public record MemberReq(
++        @Schema(description = "이메일")
++        String email,
++        @Schema(description = "이름")
++        String name,
++        @Schema(description = "비밀번호")
++        String password,
++        @Schema(description = "전화번호")
++        String phone,
++        @Schema(description = "주소")
++        String address,
++        @Schema(description = "회원 상태")
++        String status
++) {
+ }
+Index: src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberAdmRes.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberAdmRes.java b/src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberAdmRes.java
+--- a/src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberAdmRes.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberAdmRes.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -1,9 +1,32 @@
+ package com.grepp.backend5.member.presentation.dto.res;
+ 
++import io.swagger.v3.oas.annotations.media.Schema;
+ import java.time.LocalDateTime;
+ import java.util.UUID;
+ 
+-public record MemberAdmRes(UUID id, String email, String name, String phone,
+-                           String address, String status, UUID regId, LocalDateTime regDt,
+-                           UUID modifyId, LocalDateTime modifyDt, String flag) {
++@Schema(description = "회원 관리자 상세 응답")
++public record MemberAdmRes(
++        @Schema(description = "회원 ID")
++        UUID id,
++        @Schema(description = "이메일")
++        String email,
++        @Schema(description = "이름")
++        String name,
++        @Schema(description = "전화번호")
++        String phone,
++        @Schema(description = "주소")
++        String address,
++        @Schema(description = "회원 상태")
++        String status,
++        @Schema(description = "생성자 ID")
++        UUID regId,
++        @Schema(description = "생성 일시")
++        LocalDateTime regDt,
++        @Schema(description = "수정자 ID")
++        UUID modifyId,
++        @Schema(description = "수정 일시")
++        LocalDateTime modifyDt,
++        @Schema(description = "플래그")
++        String flag
++) {
+ }
+Index: src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberRes.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberRes.java b/src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberRes.java
+--- a/src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberRes.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/member/presentation/dto/res/MemberRes.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -1,6 +1,15 @@
+ package com.grepp.backend5.member.presentation.dto.res;
+ 
++import io.swagger.v3.oas.annotations.media.Schema;
+ import java.util.UUID;
+ 
+-public record MemberRes(UUID id, String name, String address) {
++@Schema(description = "회원 기본 응답")
++public record MemberRes(
++        @Schema(description = "회원 ID")
++        UUID id,
++        @Schema(description = "회원 이름")
++        String name,
++        @Schema(description = "회원 주소")
++        String address
++) {
+ }
+Index: src/main/java/com/grepp/backend5/order/presentation/dto/request/CreateOrderRequest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/order/presentation/dto/request/CreateOrderRequest.java b/src/main/java/com/grepp/backend5/order/presentation/dto/request/CreateOrderRequest.java
+--- a/src/main/java/com/grepp/backend5/order/presentation/dto/request/CreateOrderRequest.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/order/presentation/dto/request/CreateOrderRequest.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -5,6 +5,7 @@
+ import java.time.LocalDateTime;
+ import java.util.UUID;
+ 
++@Schema(description = "주문 생성 요청")
+ public record CreateOrderRequest(
+         @Schema(description = "주문 번호(미입력 시 서버에서 자동 생성)")
+         String orderNo,
+Index: src/main/java/com/grepp/backend5/order/presentation/dto/response/OrderResponse.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/order/presentation/dto/response/OrderResponse.java b/src/main/java/com/grepp/backend5/order/presentation/dto/response/OrderResponse.java
+--- a/src/main/java/com/grepp/backend5/order/presentation/dto/response/OrderResponse.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/order/presentation/dto/response/OrderResponse.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -5,6 +5,7 @@
+ import java.time.LocalDateTime;
+ import java.util.UUID;
+ 
++@Schema(description = "주문 응답")
+ public record OrderResponse(
+         @Schema(description = "주문 ID(UUID)")
+         UUID id,
+Index: src/main/java/com/grepp/backend5/payment/application/dto/PaymentCommand.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/payment/application/dto/PaymentCommand.java b/src/main/java/com/grepp/backend5/payment/application/dto/PaymentCommand.java
+--- a/src/main/java/com/grepp/backend5/payment/application/dto/PaymentCommand.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/payment/application/dto/PaymentCommand.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -1,11 +1,17 @@
+ package com.grepp.backend5.payment.application.dto;
+ 
++import io.swagger.v3.oas.annotations.media.Schema;
++
+ /**
+  * 결제 확인에 필요한 입력 데이터를 묶는 명령 DTO.
+  */
++@Schema(description = "결제 승인 명령")
+ public record PaymentCommand(
++        @Schema(description = "토스 결제 키")
+         String paymentKey,
++        @Schema(description = "주문 ID")
+         String orderId,
++        @Schema(description = "결제 금액")
+         Long amount
+ ) {
+ }
+Index: src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailCommand.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailCommand.java b/src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailCommand.java
+--- a/src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailCommand.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailCommand.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -1,14 +1,23 @@
+ package com.grepp.backend5.payment.application.dto;
+ 
++import io.swagger.v3.oas.annotations.media.Schema;
++
+ /**
+  * 결제 실패 정보를 저장하기 위한 명령 DTO.
+  */
++@Schema(description = "결제 실패 저장 명령")
+ public record PaymentFailCommand(
++        @Schema(description = "주문 ID")
+         String orderId,
++        @Schema(description = "토스 결제 키")
+         String paymentKey,
++        @Schema(description = "토스 오류 코드")
+         String errorCode,
++        @Schema(description = "토스 오류 메시지")
+         String errorMessage,
++        @Schema(description = "결제 금액")
+         Long amount,
++        @Schema(description = "원본 실패 페이로드(JSON 문자열)")
+         String rawPayload
+ ) {
+ }
+Index: src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailureInfo.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailureInfo.java b/src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailureInfo.java
+--- a/src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailureInfo.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/payment/application/dto/PaymentFailureInfo.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -1,6 +1,7 @@
+ package com.grepp.backend5.payment.application.dto;
+ 
+ import com.grepp.backend5.payment.domain.model.PaymentFailure;
++import io.swagger.v3.oas.annotations.media.Schema;
+ 
+ import java.time.LocalDateTime;
+ import java.util.UUID;
+@@ -8,13 +9,21 @@
+ /**
+  * 결제 실패 응답 DTO.
+  */
++@Schema(description = "결제 실패 응답")
+ public record PaymentFailureInfo(
++        @Schema(description = "결제 실패 ID")
+         UUID id,
++        @Schema(description = "주문 ID")
+         String orderId,
++        @Schema(description = "토스 결제 키")
+         String paymentKey,
++        @Schema(description = "토스 오류 코드")
+         String errorCode,
++        @Schema(description = "토스 오류 메시지")
+         String errorMessage,
++        @Schema(description = "결제 금액")
+         Long amount,
++        @Schema(description = "실패 기록 시각")
+         LocalDateTime createdAt
+ ) {
+ 
+Index: src/main/java/com/grepp/backend5/payment/application/dto/PaymentInfo.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/payment/application/dto/PaymentInfo.java b/src/main/java/com/grepp/backend5/payment/application/dto/PaymentInfo.java
+--- a/src/main/java/com/grepp/backend5/payment/application/dto/PaymentInfo.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/payment/application/dto/PaymentInfo.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -1,6 +1,7 @@
+ package com.grepp.backend5.payment.application.dto;
+ 
+ import com.grepp.backend5.payment.domain.model.Payment;
++import io.swagger.v3.oas.annotations.media.Schema;
+ 
+ import java.time.LocalDateTime;
+ import java.util.UUID;
+@@ -8,15 +9,25 @@
+ /**
+  * 결제 응답 DTO.
+  */
++@Schema(description = "결제 응답")
+ public record PaymentInfo(
++        @Schema(description = "결제 ID")
+         UUID id,
++        @Schema(description = "주문 ID")
+         String orderId,
++        @Schema(description = "토스 결제 키")
+         String paymentKey,
++        @Schema(description = "결제 금액")
+         Long amount,
++        @Schema(description = "결제 상태")
+         com.grepp.backend5.payment.domain.PaymentStatus status,
++        @Schema(description = "결제 수단")
+         String method,
++        @Schema(description = "결제 요청 시각")
+         LocalDateTime requestedAt,
++        @Schema(description = "결제 승인 시각")
+         LocalDateTime approvedAt,
++        @Schema(description = "실패 사유")
+         String failReason
+ ) {
+ 
+Index: src/main/java/com/grepp/backend5/payment/client/dto/TossPaymentResponse.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/payment/client/dto/TossPaymentResponse.java b/src/main/java/com/grepp/backend5/payment/client/dto/TossPaymentResponse.java
+--- a/src/main/java/com/grepp/backend5/payment/client/dto/TossPaymentResponse.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/payment/client/dto/TossPaymentResponse.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -2,18 +2,27 @@
+ 
+ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+ import com.fasterxml.jackson.annotation.JsonProperty;
++import io.swagger.v3.oas.annotations.media.Schema;
+ 
+ import java.time.OffsetDateTime;
+ 
+ @JsonIgnoreProperties(ignoreUnknown = true)
++@Schema(description = "토스 결제 승인 API 응답")
+ public record TossPaymentResponse(
++        @Schema(description = "토스 결제 키")
+         String paymentKey,
++        @Schema(description = "주문 ID")
+         String orderId,
+         @JsonProperty("totalAmount")
++        @Schema(description = "총 결제 금액")
+         Long totalAmount,
++        @Schema(description = "결제 수단")
+         String method,
++        @Schema(description = "결제 상태")
+         String status,
++        @Schema(description = "결제 요청 시각")
+         OffsetDateTime requestedAt,
++        @Schema(description = "결제 승인 시각")
+         OffsetDateTime approvedAt
+ ) {
+ }
+Index: src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentFailRequest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentFailRequest.java b/src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentFailRequest.java
+--- a/src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentFailRequest.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentFailRequest.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -2,16 +2,24 @@
+ 
+ 
+ import com.grepp.backend5.payment.application.dto.PaymentFailCommand;
++import io.swagger.v3.oas.annotations.media.Schema;
+ 
+ /**
+  * 결제 실패 콜백을 받기 위한 요청 DTO.
+  */
++@Schema(description = "결제 실패 저장 요청")
+ public record PaymentFailRequest(
++        @Schema(description = "주문 ID")
+         String orderId,
++        @Schema(description = "토스 결제 키")
+         String paymentKey,
++        @Schema(description = "토스 오류 코드")
+         String code,
++        @Schema(description = "토스 오류 메시지")
+         String message,
++        @Schema(description = "결제 금액")
+         Long amount,
++        @Schema(description = "원본 실패 페이로드(JSON 문자열)")
+         String rawPayload
+ ) {
+ 
+Index: src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentRequest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentRequest.java b/src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentRequest.java
+--- a/src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentRequest.java	(revision be95c71d9a1735e90459dc0a65eedd2208bb8e83)
++++ b/src/main/java/com/grepp/backend5/payment/presentation/dto/PaymentRequest.java	(revision d976f701836be79d4abfb1218c53b2050aa0bf79)
+@@ -2,13 +2,18 @@
+ 
+ 
+ import com.grepp.backend5.payment.application.dto.PaymentCommand;
++import io.swagger.v3.oas.annotations.media.Schema;
+ 
+ /**
+  * 토스 결제 완료 후 프론트에서 전달하는 파라미터.
+  */
++@Schema(description = "결제 승인 요청")
+ public record PaymentRequest(
++        @Schema(description = "토스 결제 키")
+         String paymentKey,
++        @Schema(description = "주문 ID")
+         String orderId,
++        @Schema(description = "결제 금액")
+         Long amount
+ ) {
+ 
+Index: docs/개발환경/k8s-install.md
+===================================================================
+diff --git a/docs/개발환경/k8s-install.md b/docs/개발환경/k8s-install.md
+new file mode 100644
+--- /dev/null	(revision f33c37396042e89b33f44d4a47187a22bc62a46e)
++++ b/docs/개발환경/k8s-install.md	(revision f33c37396042e89b33f44d4a47187a22bc62a46e)
+@@ -0,0 +1,70 @@
++# 로컬 쿠버네티스 설치 가이드 (Windows & macOS)
++
++쿠버네티스를 처음 쓰는 사람을 위한 로컬 설치 방법입니다.
++
++## 공통 체크
++- 하드웨어: CPU 2코어+, RAM 8GB+ 권장
++- 가상화: BIOS/펌웨어에서 가상화(VT-x/AMD-V) 활성화
++- 확인: Docker가 설치돼 있고 동작하는지 `docker run hello-world`로 테스트
++
++---
++## Windows 10/11
++### A) Docker Desktop 내장 쿠버네티스 (가장 간단)
++1. Docker Desktop 설치 (WSL2 권장) → [https://docs.docker.com/desktop/install/windows](https://docs.docker.com/desktop/install/windows)
++2. Docker Desktop 실행 → Settings → Kubernetes → "Enable Kubernetes" 체크 → Apply & Restart
++3. `kubectl` 클라이언트는 Docker Desktop에 포함됩니다. PowerShell에서 확인:
++   ```powershell
++   kubectl version --client
++   kubectl get nodes
++   ```
++
++### B) Minikube (Docker 드라이버 사용)
++1. Chocolatey 설치 후 minikube/kubectl 설치:
++   ```powershell
++   choco install -y minikube kubernetes-cli
++   ```
++2. Docker Desktop이 켜져 있는 상태에서 클러스터 시작:
++   ```powershell
++   minikube start --driver=docker
++   ```
++3. 확인:
++   ```powershell
++   kubectl get nodes
++   ```
++
++문제 시: WSL2 기능이 꺼져 있거나 Hyper-V 충돌이 없는지 확인. 방화벽/안티바이러스가 가상 네트워크를 막지 않는지 체크.
++
++---
++## macOS (Intel/Apple Silicon 공통)
++### A) Docker Desktop 내장 쿠버네티스
++1. Docker Desktop 설치 → [https://docs.docker.com/desktop/install/mac](https://docs.docker.com/desktop/install/mac)
++2. Docker Desktop 실행 → Settings → Kubernetes → "Enable Kubernetes" 체크 → Apply & Restart
++3. 터미널에서 확인:
++   ```bash
++   kubectl version --client
++   kubectl get nodes
++   ```
++
++### B) Minikube (Homebrew)
++1. Homebrew로 설치:
++   ```bash
++   brew install minikube kubectl
++   ```
++2. Docker Desktop이 켜져 있다면 Docker 드라이버를 사용해 시작 (권장):
++   ```bash
++   minikube start --driver=docker
++   ```
++   도커를 쓰지 않을 경우: `--driver=hyperkit`(Intel) 또는 `--driver=virtualbox` 등 선택
++3. 확인:
++   ```bash
++   kubectl get nodes
++   ```
++
++문제 시: 리소스 부족으로 실패하면 `minikube start --cpus=4 --memory=8g`처럼 자원을 늘려 시도. Apple Silicon은 일부 x86 전용 이미지를 사용할 때 이슈가 있을 수 있으니 arm64 이미지인지 확인.
++
++---
++## 설치 후 공통 확인
++```bash
++kubectl cluster-info
++kubectl get pods -A
++```

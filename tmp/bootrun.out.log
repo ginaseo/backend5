@@ -1,0 +1,385 @@
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.3)
+
+2026-03-10T12:16:54.502+09:00  INFO 40192 --- [backend5] [           main] com.grepp.backend5.Backend5Application   : Starting Backend5Application using Java 21.0.9 with PID 40192 (C:\CompWork\Programmers\backend_public5_last_last\build\classes\java\main started by Gina in C:\CompWork\Programmers\backend_public5_last_last)
+2026-03-10T12:16:54.511+09:00  INFO 40192 --- [backend5] [           main] com.grepp.backend5.Backend5Application   : No active profile set, falling back to 1 default profile: "default"
+2026-03-10T12:16:56.973+09:00  INFO 40192 --- [backend5] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-10T12:16:57.313+09:00  INFO 40192 --- [backend5] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 289 ms. Found 5 JPA repository interfaces.
+2026-03-10T12:16:58.330+09:00  INFO 40192 --- [backend5] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-03-10T12:16:58.357+09:00  INFO 40192 --- [backend5] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-10T12:16:58.357+09:00  INFO 40192 --- [backend5] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.18]
+2026-03-10T12:16:58.521+09:00  INFO 40192 --- [backend5] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3909 ms
+2026-03-10T12:16:58.718+09:00  INFO 40192 --- [backend5] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-10T12:16:59.180+09:00  INFO 40192 --- [backend5] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@582a3b19
+2026-03-10T12:16:59.183+09:00  INFO 40192 --- [backend5] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-10T12:16:59.446+09:00  INFO 40192 --- [backend5] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-10T12:16:59.565+09:00  INFO 40192 --- [backend5] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.4.Final
+2026-03-10T12:17:00.808+09:00  INFO 40192 --- [backend5] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-10T12:17:01.017+09:00  INFO 40192 --- [backend5] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/backend5]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.3
+	Default catalog/schema: backend5/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-10T12:17:03.196+09:00  INFO 40192 --- [backend5] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-10T12:17:03.329+09:00  INFO 40192 --- [backend5] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-10T12:17:03.877+09:00  INFO 40192 --- [backend5] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-10T12:17:05.121+09:00  WARN 40192 --- [backend5] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-10T12:17:05.902+09:00  INFO 40192 --- [backend5] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-03-10T12:17:05.969+09:00  INFO 40192 --- [backend5] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = latest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-async-sample-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = async-sample-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+
+2026-03-10T12:17:06.081+09:00  INFO 40192 --- [backend5] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-03-10T12:17:06.319+09:00  INFO 40192 --- [backend5] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.1.1
+2026-03-10T12:17:06.319+09:00  INFO 40192 --- [backend5] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: be816b82d25370ce
+2026-03-10T12:17:06.319+09:00  INFO 40192 --- [backend5] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1773112626316
+2026-03-10T12:17:06.324+09:00  INFO 40192 --- [backend5] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Subscribed to topic(s): async-orders
+2026-03-10T12:17:06.351+09:00  INFO 40192 --- [backend5] [           main] com.grepp.backend5.Backend5Application   : Started Backend5Application in 13.26 seconds (process running for 14.941)
+2026-03-10T12:17:07.050+09:00  WARN 40192 --- [backend5] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] The metadata response from the cluster reported a recoverable issue with correlation id 2 : {async-orders=UNKNOWN_TOPIC_OR_PARTITION}
+2026-03-10T12:17:07.051+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+2026-03-10T12:17:07.182+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.188+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] (Re-)joining group
+2026-03-10T12:17:07.231+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.231+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.234+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+2026-03-10T12:17:07.234+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Client requested disconnect from node 2147483646
+2026-03-10T12:17:07.243+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.243+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.243+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.336+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.338+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+2026-03-10T12:17:07.339+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] (Re-)joining group
+2026-03-10T12:17:07.347+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.347+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.348+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+2026-03-10T12:17:07.348+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Client requested disconnect from node 2147483646
+2026-03-10T12:17:07.353+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.354+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.354+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.465+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.469+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+2026-03-10T12:17:07.470+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] (Re-)joining group
+2026-03-10T12:17:07.479+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.479+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.480+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+2026-03-10T12:17:07.480+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Client requested disconnect from node 2147483646
+2026-03-10T12:17:07.487+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.488+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.488+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.580+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.582+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+2026-03-10T12:17:07.583+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] (Re-)joining group
+2026-03-10T12:17:07.589+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.590+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.590+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+2026-03-10T12:17:07.590+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Client requested disconnect from node 2147483646
+2026-03-10T12:17:07.596+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.597+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.597+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.718+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.720+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+2026-03-10T12:17:07.722+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] (Re-)joining group
+2026-03-10T12:17:07.731+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.731+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.731+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+2026-03-10T12:17:07.732+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Client requested disconnect from node 2147483646
+2026-03-10T12:17:07.744+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.744+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.744+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.861+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.864+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+2026-03-10T12:17:07.865+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] (Re-)joining group
+2026-03-10T12:17:07.871+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.871+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.872+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+2026-03-10T12:17:07.872+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Client requested disconnect from node 2147483646
+2026-03-10T12:17:07.878+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.878+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.878+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.979+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.982+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+2026-03-10T12:17:07.984+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] (Re-)joining group
+2026-03-10T12:17:07.992+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:07.992+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:07.992+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+2026-03-10T12:17:07.993+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Client requested disconnect from node 2147483646
+2026-03-10T12:17:08.002+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:08.002+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+2026-03-10T12:17:08.002+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:08.106+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-03-10T12:17:08.109+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+2026-03-10T12:17:08.110+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] (Re-)joining group
+2026-03-10T12:17:08.132+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Request joining group due to: need to re-join with the given member-id: consumer-async-sample-group-1-6eb96255-1bdb-44e7-877b-6976bb0a5b0e
+2026-03-10T12:17:08.134+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] (Re-)joining group
+2026-03-10T12:17:11.146+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Successfully joined group with generation Generation{generationId=1, memberId='consumer-async-sample-group-1-6eb96255-1bdb-44e7-877b-6976bb0a5b0e', protocol='range'}
+2026-03-10T12:17:11.155+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Finished assignment for group at generation 1: {consumer-async-sample-group-1-6eb96255-1bdb-44e7-877b-6976bb0a5b0e=Assignment(partitions=[async-orders-0])}
+2026-03-10T12:17:11.170+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Successfully synced group in generation Generation{generationId=1, memberId='consumer-async-sample-group-1-6eb96255-1bdb-44e7-877b-6976bb0a5b0e', protocol='range'}
+2026-03-10T12:17:11.171+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Notifying assignor about the new Assignment(partitions=[async-orders-0])
+2026-03-10T12:17:11.173+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Adding newly assigned partitions: [async-orders-0]
+2026-03-10T12:17:11.185+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Found no committed offset for partition async-orders-0
+2026-03-10T12:17:11.191+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Found no committed offset for partition async-orders-0
+2026-03-10T12:17:11.212+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-async-sample-group-1, groupId=async-sample-group] Resetting offset for partition async-orders-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-03-10T12:17:11.240+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : async-sample-group: partitions assigned: [async-orders-0]
+2026-03-10T12:17:16.410+09:00  INFO 40192 --- [backend5] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-10T12:17:16.410+09:00  INFO 40192 --- [backend5] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-10T12:17:16.412+09:00  INFO 40192 --- [backend5] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-03-10T12:17:16.539+09:00  INFO 40192 --- [backend5] [nio-8080-exec-1] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = backend5-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
+2026-03-10T12:17:16.540+09:00  INFO 40192 --- [backend5] [nio-8080-exec-1] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-03-10T12:17:16.559+09:00  INFO 40192 --- [backend5] [nio-8080-exec-1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=backend5-producer-1] Instantiated an idempotent producer.
+2026-03-10T12:17:16.584+09:00  INFO 40192 --- [backend5] [nio-8080-exec-1] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.1.1
+2026-03-10T12:17:16.585+09:00  INFO 40192 --- [backend5] [nio-8080-exec-1] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: be816b82d25370ce
+2026-03-10T12:17:16.585+09:00  INFO 40192 --- [backend5] [nio-8080-exec-1] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1773112636584
+2026-03-10T12:17:16.594+09:00  INFO 40192 --- [backend5] [end5-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=backend5-producer-1] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+2026-03-10T12:17:16.716+09:00  INFO 40192 --- [backend5] [end5-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=backend5-producer-1] ProducerId set to 0 with epoch 0
+2026-03-10T12:17:16.754+09:00  INFO 40192 --- [backend5] [end5-producer-1] c.g.b.k.application.OrderEventPublisher  : Async order ORD-20260310-002 dispatched to async-orders-0@0
+2026-03-10T12:17:16.766+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] c.g.b.k.application.OrderEventListener   : handle ORD-20260310-002
+2026-03-10T12:17:17.771+09:00  INFO 40192 --- [backend5] [ntainer#0-0-C-1] c.g.b.k.application.OrderEventListener   : Completed async pipeline for order ORD-20260310-002 with 2 items
+
+> Task :bootRun FAILED
+4 actionable tasks: 2 executed, 2 up-to-date

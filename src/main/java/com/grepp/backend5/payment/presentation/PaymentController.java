@@ -3,6 +3,7 @@ package com.grepp.backend5.payment.presentation;
 import com.grepp.backend5.payment.application.PaymentService;
 import com.grepp.backend5.payment.application.dto.PaymentFailureInfo;
 import com.grepp.backend5.payment.application.dto.PaymentInfo;
+import com.grepp.backend5.payment.client.TossPaymentProperties;
 import com.grepp.backend5.payment.presentation.dto.PaymentFailRequest;
 import com.grepp.backend5.payment.presentation.dto.PaymentRequest;
 import io.swagger.v3.oas.annotations.Operation;
@@ -13,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @Tag(name = "Payments", description = "토스 결제")
@@ -21,6 +23,9 @@ public class PaymentController {
 
     @Autowired
     private PaymentService paymentService;
+
+    @Autowired
+    private TossPaymentProperties tossPaymentProperties;
 
     @Operation(summary = "결제 내역 조회", description = "확정된 결제 정보를 페이지 단위로 조회한다.")
     @GetMapping
@@ -38,5 +43,11 @@ public class PaymentController {
     @PostMapping("/fail")
     public ResponseEntity<PaymentFailureInfo> fail(@RequestBody PaymentFailRequest request) {
         return paymentService.recordFailure(request.toCommand());
+    }
+
+    @Operation(summary = "토스 클라이언트 키 조회", description = "프론트엔드에서 사용할 토스 결제 클라이언트 키를 반환한다.")
+    @GetMapping("/config")
+    public Map<String, String> getPaymentConfig() {
+        return Map.of("clientKey", tossPaymentProperties.getClientKey());
     }
 }

@@ -48,6 +48,7 @@ springdoc:
 payment:
   toss:
     secret-key: ${TOSS_PAYMENT_SECRET}
+    client-key: ${TOSS_PAYMENT_CLIENT_KEY}
 
 jwt:
   private-key: ${PRIVATE_KEY}

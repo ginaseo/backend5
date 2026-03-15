@@ -17,8 +17,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+
 @Tag(name = "Search", description = "상품 검색")
 // 검색/색인 관련 API 엔드포인트를 노출하는 컨트롤러
 @RestController

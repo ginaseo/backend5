@@ -2,21 +2,27 @@ package com.grepp.backend5.search.application;
 
 import co.elastic.clients.elasticsearch._types.aggregations.Aggregate;
 import co.elastic.clients.elasticsearch._types.aggregations.Aggregation;
-import co.elastic.clients.elasticsearch._types.aggregations.StringTermsBucket;
 import co.elastic.clients.elasticsearch._types.query_dsl.Operator;
-import co.elastic.clients.json.JsonData;
 import com.grepp.backend5.search.infrastructure.ProductSearchRepository;
 import com.grepp.backend5.search.infrastructure.dto.ProductDocument;
 import com.grepp.backend5.search.presentation.dto.request.IndexConfigRequest;
 import com.grepp.backend5.search.presentation.dto.request.ProductIndexRequest;
-import com.grepp.backend5.search.presentation.dto.response.*;
+import com.grepp.backend5.search.presentation.dto.response.IndexStatusResponse;
+import com.grepp.backend5.search.presentation.dto.response.IndexUpdateResponse;
+import com.grepp.backend5.search.presentation.dto.response.ProductFilterAggregationResponse;
+import com.grepp.backend5.search.presentation.dto.response.ProductFilterBucketResponse;
+import com.grepp.backend5.search.presentation.dto.response.ProductSearchResponse;
+import com.grepp.backend5.search.presentation.dto.response.ProductSuggestItemResponse;
+import com.grepp.backend5.search.presentation.dto.response.ProductSuggestResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.elasticsearch.client.elc.ElasticsearchAggregation;
 import org.springframework.data.elasticsearch.client.elc.ElasticsearchAggregations;
 import org.springframework.data.elasticsearch.client.elc.NativeQuery;
-import org.springframework.data.elasticsearch.core.*;
+import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
+import org.springframework.data.elasticsearch.core.IndexOperations;
+import org.springframework.data.elasticsearch.core.SearchHit;
+import org.springframework.data.elasticsearch.core.SearchHits;
 import org.springframework.data.elasticsearch.core.document.Document;
 import org.springframework.stereotype.Service;
 
@@ -32,6 +38,7 @@ public class SearchService implements SearchUsecase{
 
     private final ElasticsearchOperations operations;
     private final ProductSearchRepository repository;
+    private final SearchKeywordService keywordService;
 
     // 상품 문서를 ES에 저장(id는 ES 자동 생성, updatedAt은 현재 시각)
     public ProductDocument indexProduct(ProductIndexRequest request) {
@@ -82,6 +89,12 @@ public class SearchService implements SearchUsecase{
     }
 
     public ProductSearchResponse searchProducts(String keyword, String category, Pageable pageable) {
+        // 검색어 기록
+        if (keyword != null && !keyword.isBlank()) {
+            keywordService.recordKeyword(keyword);
+        }
+
+        // 기존 상품 검색 로직 수행
         NativeQuery query = NativeQuery.builder()
                 .withQuery(q -> q.bool(b -> {
                     if (keyword != null && !keyword.isBlank()) {
@@ -200,5 +213,4 @@ public class SearchService implements SearchUsecase{
 
         return new ProductFilterAggregationResponse(brands, categories, priceRanges);
     }
-
 }

@@ -13,6 +13,11 @@ public class TossPaymentProperties {
     private String secretKey;
 
     /**
+     * 프론트엔드에서 사용하는 client key.
+     */
+    private String clientKey;
+
+    /**
      * 프론트 성공 리다이렉트 URL.
      */
     private String successUrl;
@@ -28,6 +33,14 @@ public class TossPaymentProperties {
 
     public void setSecretKey(String secretKey) {
         this.secretKey = secretKey;
+    }
+
+    public String getClientKey() {
+        return clientKey;
+    }
+
+    public void setClientKey(String clientKey) {
+        this.clientKey = clientKey;
     }
 
     public String getSuccessUrl() {

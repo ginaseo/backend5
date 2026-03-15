@@ -47,7 +47,9 @@
                 throw new Error('TossPayments is not defined. 스크립트가 로드되었는지 확인하세요.');
             }
 
-            const clientKey = 'test_ck_GePWvyJnrK4jNz4RY2bq8gLzN97E'; // 테스트 클라이언트 키
+            // 백엔드에서 클라이언트 키 가져오기
+            const configResponse = await fetch('/api/payments/config');
+            const { clientKey } = await configResponse.json();
             const tossPayments = window.TossPayments(clientKey);
             const amount = 1000;
 
